@@ -1,0 +1,128 @@
+:root {
+  --brand: #0f766e;
+  --brand-dark: #115e59;
+  --surface: #f5f7fb;
+  --ink: #0f172a;
+}
+
+html {
+  font-size: 15px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin-bottom: 60px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% -10%, #dff7f4 0%, transparent 35%),
+    radial-gradient(circle at 90% -15%, #dbeafe 0%, transparent 30%),
+    var(--surface);
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.2);
+}
+
+.btn-primary {
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+
+.dashboard-hero {
+  border: 1px solid #dbe4ef;
+  border-radius: 16px;
+  padding: 1.25rem;
+  background: linear-gradient(130deg, #ffffff, #f7fbff);
+}
+
+.modern-table thead th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  background-color: #f8fafc;
+}
+
+.modern-table td,
+.modern-table th {
+  padding: 0.9rem 0.75rem;
+}
+
+.status-new {
+  background-color: #e0f2fe;
+  color: #0c4a6e;
+}
+
+.status-approved {
+  background-color: #dcfce7;
+  color: #14532d;
+}
+
+.status-rejected {
+  background-color: #fee2e2;
+  color: #7f1d1d;
+}
+
+.soft-alert {
+  border: 1px solid #bfdbfe;
+  background-color: #eff6ff;
+}
+
+.flash-stack {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1080;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.flash-message {
+  min-width: 280px;
+  max-width: 420px;
+  border-radius: 10px;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid transparent;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.flash-success {
+  background-color: #ecfdf5;
+  border-color: #34d399;
+  color: #065f46;
+}
+
+.flash-error {
+  background-color: #fef2f2;
+  border-color: #f87171;
+  color: #991b1b;
+}
+
+.flash-close {
+  float: right;
+  border: 0;
+  background: transparent;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: currentColor;
+  cursor: pointer;
+}
+
+.flash-hide {
+  opacity: 0;
+  transform: translateY(-8px);
+}

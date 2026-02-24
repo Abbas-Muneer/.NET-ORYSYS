@@ -1,0 +1,114 @@
+@model LoanApplicationDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="dashboard-hero mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h1 class="h3 mb-1">Loan Applications</h1>
+            <p class="text-muted mb-0">Search, filter, and manage loan records.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary px-4">Add Application</a>
+    </div>
+</section>
+
+<section class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3">
+            <div class="col-12 col-lg-4">
+                <label class="form-label">Search (Name or NIC)</label>
+                <input asp-for="SearchTerm" class="form-control" placeholder="e.g. John or 123456789012" />
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <label class="form-label">Status</label>
+                <select asp-for="Status" class="form-select">
+                    <option value="">All</option>
+                    <option value="@LoanStatus.New">New</option>
+                    <option value="@LoanStatus.Approved">Approved</option>
+                    <option value="@LoanStatus.Rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <label class="form-label">Loan Type</label>
+                <select asp-for="LoanType" class="form-select">
+                    <option value="">All</option>
+                    <option value="@LoanType.Personal">Personal</option>
+                    <option value="@LoanType.Housing">Housing</option>
+                    <option value="@LoanType.Vehicle">Vehicle</option>
+                </select>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <label class="form-label">Sort by ID</label>
+                <select asp-for="SortById" class="form-select">
+                    <option value="desc">Descending</option>
+                    <option value="asc">Ascending</option>
+                </select>
+            </div>
+
+            <div class="col-6 col-lg-2 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-dark w-100">Apply</button>
+                <a asp-action="Index" class="btn btn-outline-secondary w-100">Reset</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+@if (Model.Items.Count == 0)
+{
+    <div class="alert alert-info soft-alert">No loan applications found for selected filters.</div>
+}
+else
+{
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 modern-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>NIC</th>
+                        <th>Type</th>
+                        <th>Interest %</th>
+                        <th>Amount</th>
+                        <th>Months</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td class="fw-semibold">#@item.Id</td>
+                        <td>@item.CustomerName</td>
+                        <td>@item.NicPassportNumber</td>
+                        <td>@item.LoanType</td>
+                        <td>@item.InterestRate.ToString("0.00")</td>
+                        <td>@item.LoanAmount.ToString("N2")</td>
+                        <td>@item.DurationMonths</td>
+                        <td>
+                            <span class="badge status-@item.Status.ToString().ToLowerInvariant()">@item.Status</span>
+                        </td>
+                        <td class="text-nowrap">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">View</a>
+                            <a asp-action="EditStatus" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Delete this loan application?');">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

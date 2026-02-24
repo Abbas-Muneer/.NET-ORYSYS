@@ -1,0 +1,95 @@
+@model LoanApplicationCreateViewModel
+@{
+    ViewData["Title"] = "Add Loan Application";
+}
+
+<h1 class="h3 mb-3">Add Loan Application</h1>
+
+<div class="row">
+    <div class="col-lg-8">
+        <form asp-action="Create" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+            <div class="mb-3">
+                <label asp-for="CustomerName" class="form-label"></label>
+                <input asp-for="CustomerName" class="form-control" />
+                <span asp-validation-for="CustomerName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="NicPassportNumber" class="form-label"></label>
+                <input asp-for="NicPassportNumber" class="form-control" maxlength="12" inputmode="numeric" />
+                <span asp-validation-for="NicPassportNumber" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="LoanType" class="form-label"></label>
+                <select asp-for="LoanType" class="form-select" id="loanType">
+                    <option value="">Select Loan Type</option>
+                    <option value="@LoanType.Personal">Personal</option>
+                    <option value="@LoanType.Housing">Housing</option>
+                    <option value="@LoanType.Vehicle">Vehicle</option>
+                </select>
+                <span asp-validation-for="LoanType" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="InterestRate" class="form-label"></label>
+                <input asp-for="InterestRate" class="form-control" id="interestRate" readonly />
+                <span asp-validation-for="InterestRate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="LoanAmount" class="form-label"></label>
+                <input asp-for="LoanAmount" class="form-control" />
+                <span asp-validation-for="LoanAmount" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DurationMonths" class="form-label"></label>
+                <input asp-for="DurationMonths" class="form-control" />
+                <span asp-validation-for="DurationMonths" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" class="form-select">
+                    <option value="">Select Status</option>
+                    <option value="@LoanStatus.New">New</option>
+                    <option value="@LoanStatus.Approved">Approved</option>
+                    <option value="@LoanStatus.Rejected">Rejected</option>
+                </select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const interestMap = {
+                "Personal": "12.50",
+                "Housing": "7.25",
+                "Vehicle": "9.00"
+            };
+
+            const loanType = document.getElementById("loanType");
+            const interestRate = document.getElementById("interestRate");
+
+            function setInterestRate() {
+                const selected = loanType.value;
+                interestRate.value = interestMap[selected] || "";
+            }
+
+            loanType.addEventListener("change", setInterestRate);
+            setInterestRate();
+        })();
+    </script>
+}
